@@ -27,14 +27,14 @@ class SentimentAnaylzer:
             tokenizer="ProsusAI/finbert"
         )
 
-    def analyze_headlines(self, headlines: List[str]) -> Dict[str, float]:
+    def analyze_headlines(self, headlines: List[str]) -> ShortTermSentiment:
         """
 
         :param headlines: list of headlines ['stock up', 'stock down']
         :return: aggregated scores {'positive': 0.5, 'negative': 0.2, 'neutral': 0.1}
         """
         if not headlines:
-            return {"positive": 0.0, "negative": 0.0, "neutral": 0.0}
+            return ShortTermSentiment(score=0, category='neutral')
 
         # send all headlines together
         results = self._pipeline(headlines)
@@ -42,7 +42,7 @@ class SentimentAnaylzer:
         total_pos, total_neg, total_neut = 0, 0, 0
 
         for res in results:
-            # FinBERT labels are 'positive', 'negative', 'neutral'\
+            # FinBERT labels are 'positive', 'negative', 'neutral'
             if res['label'] == 'positive':
                 total_pos += res['score']
             elif res['label'] == 'negative':

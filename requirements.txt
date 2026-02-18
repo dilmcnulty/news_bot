@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+pytest
+google-cloud-firestore
+requests
+python-dotenv
+torch
+transformers
+fastapi
+uvicorn

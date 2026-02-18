@@ -1,0 +1,12 @@
+.env
+terraform/*.tfstate
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/terraform.tfstate.backup
+terraform/terraform.tfvars
+src/__pycache__/
+tests/__pycache__/
+.idea/
+venv/
+deploy.sh
+get_url.sh
